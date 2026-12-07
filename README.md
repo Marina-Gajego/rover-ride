@@ -16,6 +16,19 @@ npx playwright install chromium
 cp .env.example .env   # preencha BASE_URL e DATABASE_URL
 ```
 
+`DATABASE_URL` é a conexão **Session pooler** do Supabase do Rover Ride. O `.env` não vai para o Git.
+
 ## Como rodar
 
-Os comandos de execução serão documentados nas próximas etapas.
+```bash
+npx playwright test               # suíte inteira
+npx playwright test --grep @N06   # um item da cobertura mínima (@N01 a @N12, @B1 a @B3)
+npx playwright test --list        # lista os testes sem executar
+npx playwright show-report        # abre o relatório HTML da última execução
+```
+
+## Documentação
+
+- `docs/kiosk/`: especificação em Gherkin e lacunas do requisito
+- `output/`: relatório e evidências da execução com IA (Playwright MCP)
+- `docs/arquitetura.md`: estrutura da suíte
