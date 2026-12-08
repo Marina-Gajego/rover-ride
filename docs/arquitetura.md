@@ -127,6 +127,8 @@ Os bônus de inatividade usam `page.clock.install()` antes de abrir a tela, sem 
 - `baseURL` vem de `BASE_URL` (padrão `http://localhost:3000`) e o `.env` é lido com `process.loadEnvFile()` (Node 20.12+).
 - **`workers: 1`**: os testes compartilham o catálogo fixo de 10 rovers, e o banco só aceita uma reserva confirmada por rover. Com mais de um worker, dois testes poderiam escolher o mesmo rover disponível ao mesmo tempo. A suíte roda um teste por vez, e cada teste continua independente.
 - `retries: 0`: nenhum teste depende de nova tentativa para passar.
+- **Relatórios** em `reports/`: HTML (`reports/html`) e JUnit (`reports/junit.xml`), além do `list` no terminal.
+- **Evidências:** `trace: 'retain-on-failure'` e `screenshot: 'only-on-failure'` guardam trace e screenshot em toda falha (com `retries: 0`, o `on-first-retry` nunca geraria trace). `video: 'off'`.
 
 ```bash
 npx playwright test              # suíte inteira

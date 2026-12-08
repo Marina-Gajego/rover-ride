@@ -24,8 +24,14 @@ cp .env.example .env   # preencha BASE_URL e DATABASE_URL
 npx playwright test               # suíte inteira
 npx playwright test --grep @N06   # um item da cobertura mínima (@N01 a @N12, @B1 a @B3)
 npx playwright test --list        # lista os testes sem executar
-npx playwright show-report        # abre o relatório HTML da última execução
+npx playwright show-report reports/html   # abre o relatório HTML da última execução
 ```
+
+## Relatórios e evidências
+
+- `reports/html/`: relatório HTML (abra com `yarn report`)
+- `reports/junit.xml`: relatório JUnit
+- Em toda falha, o trace e o screenshot ficam anexados ao teste no relatório HTML. Vídeo desligado.
 
 ## Regressão remota (Vercel)
 
