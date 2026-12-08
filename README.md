@@ -27,6 +27,14 @@ npx playwright test --list        # lista os testes sem executar
 npx playwright show-report        # abre o relatório HTML da última execução
 ```
 
+## Regressão remota (Vercel)
+
+O app também está publicado na Vercel (sandbox). Para rodar a suíte contra ele, troque o `BASE_URL`:
+
+```bash
+BASE_URL=https://rover-ride-eight.vercel.app npx playwright test
+```
+
 ## Documentação
 
 - `docs/kiosk/`: especificação em Gherkin e lacunas do requisito
