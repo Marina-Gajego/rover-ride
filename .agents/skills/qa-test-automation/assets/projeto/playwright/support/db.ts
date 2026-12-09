@@ -3,29 +3,35 @@ import { Kysely, PostgresDialect, CamelCasePlugin } from 'kysely';
 import { Customer, Database, OrderStatus } from './types';
 import { newReservationCode, toIsoDate } from './helpers';
 
-const connectionString = process.env.DATABASE_URL;
-if (!connectionString) {
-    throw new Error('DATABASE_URL não definida. Copie .env.example para .env e preencha a conexão do banco.');
+let db: Kysely<Database> | undefined;
+
+/* A conexão é criada só na primeira consulta. Assim o `npx playwright test --list`
+ * carrega a suíte mesmo sem DATABASE_URL (por exemplo, num clone sem .env). */
+function database() {
+    if (!db) {
+        const connectionString = process.env.DATABASE_URL;
+        if (!connectionString) {
+            throw new Error('DATABASE_URL não definida. Copie .env.example para .env e preencha a conexão do banco.');
+        }
+        db = new Kysely<Database>({
+            dialect: new PostgresDialect({
+                pool: new Pool({
+                    connectionString,
+                    ssl: { rejectUnauthorized: false },
+                    connectionTimeoutMillis: 10_000,
+                })
+            }),
+            plugins: [new CamelCasePlugin()]
+        });
+    }
+    return db;
 }
-
-const dialect = new PostgresDialect({
-    pool: new Pool({
-        connectionString,
-        ssl: { rejectUnauthorized: false },
-        connectionTimeoutMillis: 10_000,
-    })
-});
-
-export const db = new Kysely<Database>({
-    dialect,
-    plugins: [new CamelCasePlugin()]
-});
 
 // ---- rovers ----
 
 /* Catálogo na ordem do RF-05: diária crescente e, no empate, código do rover. */
 export async function selectRovers() {
-    return await db
+    return await database()
         .selectFrom('rovers')
         .selectAll()
         .orderBy('dailyRate')
@@ -35,10 +41,10 @@ export async function selectRovers() {
 
 /* Primeiro rover do catálogo sem reserva confirmada. */
 export async function findAvailableRover() {
-    return await db
+    return await database()
         .selectFrom('rovers')
         .selectAll()
-        .where('id', 'not in', db
+        .where('id', 'not in', database()
             .selectFrom('orders')
             .select('roverId')
             .where('status', '=', 'confirmed'))
@@ -61,7 +67,7 @@ export interface NewOrder {
 /* Grava uma reserva direto no banco, como se outra pessoa tivesse reservado pelo Kiosk. */
 export async function insertOrder(order: NewOrder) {
     const daysCount = order.daysCount ?? 1;
-    return await db
+    return await database()
         .insertInto('orders')
         .values({
             reservationCode: order.reservationCode ?? newReservationCode(),
@@ -80,7 +86,7 @@ export async function insertOrder(order: NewOrder) {
 }
 
 export async function selectOrdersByPassport(passport: string) {
-    return await db
+    return await database()
         .selectFrom('orders')
         .selectAll()
         .where('customerPassport', '=', passport.toUpperCase())
@@ -88,7 +94,7 @@ export async function selectOrdersByPassport(passport: string) {
 }
 
 export async function deleteOrdersByPassport(passport: string) {
-    await db
+    await database()
         .deleteFrom('orders')
         .where('customerPassport', '=', passport.toUpperCase())
         .execute();

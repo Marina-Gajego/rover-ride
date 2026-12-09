@@ -23,6 +23,12 @@ export function toIsoDate(birthDate: string) {
     return `${year}-${month}-${day}`;
 }
 
+/* Data e hora como o recibo mostra: DD/MM/AAAA HH:MM, em UTC (observado no app, ver lacuna L17). */
+export function receiptDateTime(date: Date) {
+    const iso = date.toISOString();
+    return `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)} ${iso.slice(11, 16)}`;
+}
+
 export function usd(value: number | string) {
     return `USD ${Number(value).toFixed(2)}`;
 }

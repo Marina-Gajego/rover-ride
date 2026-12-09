@@ -1,5 +1,7 @@
 # Adaptação da Skill `qa-test-automation` para o Lunar Pass
 
+> Prompt original da aula, escrito para o Lunar Pass. Foi usado como base para adaptar a skill ao Rover Ride, trocando o projeto de referência pelos arquivos deste repositório (ver a seção "Adaptação ao Rover Ride" em `.agents/skills/qa-test-automation/SKILL.md`).
+
 Atue como um QA Sênior especialista em automação de testes com Playwright.
 
 Sua missão é analisar e adaptar a skill `qa-test-automation` para que ela trabalhe **exclusivamente no projeto Lunar Pass**, respeitando os padrões e as decisões técnicas já estabelecidos.

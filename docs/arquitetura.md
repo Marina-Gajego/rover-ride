@@ -88,7 +88,7 @@ Ordem de locators:
 2. `getByLabel` para campos associados a rótulos;
 3. `getByTestId` quando a tela não tem nome acessível próprio (ex.: `order-total` e `order-breakdown` na escolha das diárias).
 
-Navegação: os métodos `open()` usam `goto(caminho, { waitUntil: 'networkidle' })`. O app é renderizado no servidor e só passa a responder depois que o JavaScript carrega (hidratação). Sem essa espera, um teste rápido pode preencher e confirmar antes disso: o formulário é enviado pelo navegador, a página recarrega e os campos voltam vazios. Isso apareceu na execução contra a Vercel, que é mais lenta que o localhost. A espera é por evento, não por tempo fixo.
+Navegação: os métodos `open()` usam `goto(caminho, { waitUntil: 'networkidle' })`. O app é renderizado no servidor e só passa a responder depois que o JavaScript carrega (hidratação). Sem essa espera, um teste rápido pode preencher e confirmar antes disso: o formulário é enviado pelo navegador, a página recarrega e os campos voltam vazios. Isso apareceu na execução contra a Vercel, que é mais lenta que o localhost. A espera é por evento, não por tempo fixo. A documentação do Playwright desaconselha o `networkidle` em geral, mas a tela do Kiosk não tem nenhum sinal visível de que terminou de carregar (o HTML do servidor e o da página carregada são iguais). Depois do `open()`, as navegações por clique já acontecem com a página carregada.
 
 Caso particular: nas diárias, o `radio` fica escondido dentro do rótulo da opção, que recebe o toque. O `DaysPage` clica no `label` que contém o radio (`locator('label').filter({ has: radio })`), sem subir no DOM.
 
