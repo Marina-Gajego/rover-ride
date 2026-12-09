@@ -25,7 +25,7 @@ export class CustomerPage {
     }
 
     async open(roverCode: string, days = 1) {
-        await this.page.goto(`/reservation/${roverCode}?days=${days}`);
+        await this.page.goto(`/reservation/${roverCode}?days=${days}`, { waitUntil: 'networkidle' });
     }
 
     async fillCustomer(customer: Customer) {

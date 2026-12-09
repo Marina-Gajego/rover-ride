@@ -22,7 +22,7 @@ export class DaysPage {
     }
 
     async open(roverCode: string) {
-        await this.page.goto(`/rovers/${roverCode}`);
+        await this.page.goto(`/rovers/${roverCode}`, { waitUntil: 'networkidle' });
     }
 
     option(days: number) {

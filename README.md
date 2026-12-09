@@ -1,5 +1,7 @@
 # rover-ride
 
+![Testes E2E](https://github.com/marina-gajego/rover-ride/actions/workflows/tests.yml/badge.svg)
+
 Suíte de testes E2E do Rover Ride (Kiosk de aluguel de rovers) com Playwright + TypeScript.
 
 ## Pré-requisitos
@@ -40,6 +42,21 @@ O app também está publicado na Vercel (sandbox). Para rodar a suíte contra el
 ```bash
 BASE_URL=https://rover-ride-eight.vercel.app npx playwright test
 ```
+
+## Testes contínuos (GitHub Actions)
+
+O workflow `.github/workflows/tests.yml` roda a suíte contra o sandbox na Vercel:
+
+- sob demanda (aba **Actions** → **Testes E2E** → **Run workflow**);
+- todo dia às 09:00 (horário de Brasília);
+- a cada push.
+
+Configuração no repositório (**Settings** → **Secrets and variables** → **Actions**):
+
+- variável `BASE_URL`: endereço do app na Vercel;
+- segredo `DATABASE_URL`: conexão Session pooler do Supabase.
+
+O relatório (`reports/`) é publicado como artefato `relatorio-playwright` em toda execução, inclusive quando falha.
 
 ## Documentação
 

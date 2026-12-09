@@ -16,7 +16,7 @@ export class LookupPage {
     }
 
     async open() {
-        await this.page.goto('/lookup');
+        await this.page.goto('/lookup', { waitUntil: 'networkidle' });
     }
 
     async search(term: string) {
