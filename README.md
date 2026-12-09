@@ -62,6 +62,8 @@ Configuração no repositório (**Settings** → **Secrets and variables** → *
 
 O relatório (`reports/`) é publicado como artefato `relatorio-playwright` em toda execução, inclusive quando falha.
 
+> **Aviso:** o banco do Rover Ride fica no Supabase, no plano gratuito, que pausa o projeto depois de cerca de 7 dias sem uso. Se o pipeline falhar com o erro `tenant/user ... not found`, a causa é essa pausa, e não os testes. Para resolver, reative o projeto no Supabase (**Resume project**) e rode o workflow de novo.
+
 ## Documentação
 
 - `docs/kiosk/`: especificação em Gherkin e lacunas do requisito
