@@ -60,6 +60,7 @@ Nenhum.
 - O passaporte digitado em minúsculas apareceu em maiúsculas já no campo ("QAEXEC001").
 - Textos observados que a especificação deixava em aberto: valores no formato "USD 50.00" (L4), código da reserva "LR-8E249T" (L17), orientação "Apresente este código na retirada." (L19) e contagem "Voltando ao início em 60 s" no recibo.
 - O recibo mostrou "02/12/2026 14:01" para uma reserva feita às 11:01 no horário local do computador, uma diferença de 3 horas (horário UTC). Registrado para a lacuna L17 (formato e fuso da data e hora do recibo).
+- **Achado para o Produto:** o recibo mostra o horário em UTC, e não no horário local do Kiosk. O cenário não verifica a hora, por isso continua "Passou", mas um cliente que reserva às 11:01 veria 14:01 no recibo. Fica como pendência na L17.
 - Após a reserva, o Tycho XR apareceu no catálogo sem preço, na mesma posição da lista.
 
 ## Encerramento do navegador

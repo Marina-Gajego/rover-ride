@@ -20,6 +20,8 @@ cp .env.example .env   # preencha BASE_URL e DATABASE_URL
 
 `DATABASE_URL` é a conexão **Session pooler** do Supabase do Rover Ride. O `.env` não vai para o Git.
 
+O app testado (local ou Vercel) e o `DATABASE_URL` precisam apontar para o **mesmo** projeto Supabase, porque os testes preparam e conferem a massa direto no banco.
+
 ## Como rodar
 
 ```bash
@@ -42,6 +44,8 @@ O app também está publicado na Vercel (sandbox). Para rodar a suíte contra el
 ```bash
 BASE_URL=https://rover-ride-eight.vercel.app npx playwright test
 ```
+
+Não rode contra o sandbox enquanto o pipeline estiver rodando: as duas execuções usam o mesmo banco e disputariam os mesmos rovers.
 
 ## Testes contínuos (GitHub Actions)
 
