@@ -12,14 +12,14 @@
 
 **Cenário:** Ver o recibo da reserva encontrada  
 *Regra de origem: RF-32, RF-36*  
-**Dado** que existe uma reserva confirmada com o código "RR-0001"  
-**Quando** eu consulto por "RR-0001"  
+**Dado** que existe uma reserva confirmada com o código "LR-7D2X5Q"  
+**Quando** eu consulto por "LR-7D2X5Q"  
 **Então** eu vejo o recibo da reserva com o título "Sua reserva"  
 **E** o recibo tem o mesmo conteúdo do recibo apresentado na confirmação
 
 **Esquema do Cenário:** Ignorar maiúsculas, minúsculas e espaços nas pontas  
 *Regra de origem: RF-34, regra 4.2*  
-**Dado** que existe uma reserva confirmada com o código "RR-0001" e o passaporte "AB12345"  
+**Dado** que existe uma reserva confirmada com o código "LR-7D2X5Q" e o passaporte "AB12345"  
 **Quando** eu consulto pelo termo <termo>  
 **Então** eu encontro essa reserva
 
@@ -29,8 +29,8 @@
 |---|---|
 | ab12345 | Passaporte em letras minúsculas |
 | (dois espaços)AB12345(dois espaços) | Passaporte com espaços no início e no fim |
-| rr-0001 | Código em letras minúsculas |
-| (dois espaços)RR-0001(dois espaços) | Código com espaços no início e no fim |
+| lr-7d2x5q | Código em letras minúsculas |
+| (dois espaços)LR-7D2X5Q(dois espaços) | Código com espaços no início e no fim |
 
 **Cenário:** Encontrar a reserva confirmada de um passaporte com histórico cancelado  
 *Regra de origem: RF-35, regra 4.1 (um passaporte tem no máximo uma reserva confirmada por vez)*  
@@ -81,7 +81,7 @@ A combinação "código de uma reserva cancelada e passaporte de uma reserva con
 
 **Esquema do Cenário:** Não encontrar reserva sem correspondência exata  
 *Regra de origem: RF-34, RF-37*  
-**Dado** que existe uma reserva confirmada com o código "RR-0001" e o passaporte "AB12345"  
+**Dado** que existe uma reserva confirmada com o código "LR-7D2X5Q" e o passaporte "AB12345"  
 **Quando** eu consulto pelo termo <termo>  
 **Então** eu vejo "Nenhuma reserva encontrada"
 
@@ -91,7 +91,7 @@ A combinação "código de uma reserva cancelada e passaporte de uma reserva con
 |---|---|
 | AB1234 | Passaporte sem o último caractere |
 | AB123456 | Passaporte com um caractere a mais |
-| RR-000 | Código sem o último caractere |
+| LR-7D2X5 | Código sem o último caractere |
 
 ## Cenários baseados em hipótese
 
