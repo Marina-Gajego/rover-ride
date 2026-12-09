@@ -103,7 +103,7 @@ Os testes só criam e apagam reservas (`orders`). O catálogo de rovers nunca é
 
 ### 3.4. Helpers (`playwright/support/helpers.ts`)
 
-- `birthDateForAge(age, daysOffset)`: data de nascimento (DD/MM/AAAA) de quem completa `age` anos hoje; `daysOffset = 1` é quem completa amanhã (usado no limite da idade mínima, N06).
+- `birthDateForAge(age, daysOffset)`: data de nascimento (DD/MM/AAAA) de quem completa `age` anos hoje; `daysOffset = 1` é quem completa amanhã (usado no limite da idade mínima, N06). "Hoje" é a data em UTC, porque é assim que o app calcula a idade; com a data local, o N06 falharia à noite no Brasil (depois das 21:00 o UTC já está no dia seguinte).
 - `validCustomer`, `newPassport`, `newReservationCode`: dados dinâmicos com Faker.
 - `usd(valor)`: formato dos valores na tela (`USD 50.00`).
 - `passSeconds(page, n)`: avança o relógio do Playwright segundo a segundo (ver 3.6).

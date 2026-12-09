@@ -9,7 +9,6 @@
 
 **Cenário:** Apresentar a identidade na tela inicial  
 *Regra de origem: RF-01*  
-**Dado** que o Kiosk está na tela inicial  
 **Quando** eu acesso o Kiosk  
 **Então** eu vejo a identidade Rover Ride, uma imagem de destaque e o slogan "A Lua é grande demais para ir a pé."
 
@@ -54,8 +53,8 @@
 
 | rovers | ordem | justificativa |
 |---|---|---|
-| R1: 300, R2: 150, R3: 200 | R2, R3, R1 | Ordem crescente de diária |
-| R1: 150, R2: 150, R3: 100 | R3, R1, R2 | Empate de diária desempata pelo código do rover |
+| RVR-001: 300, RVR-002: 150, RVR-003: 200 | RVR-002, RVR-003, RVR-001 | Ordem crescente de diária |
+| RVR-001: 150, RVR-002: 150, RVR-003: 100 | RVR-003, RVR-001, RVR-002 | Empate de diária desempata pelo código do rover |
 
 ## Exceções e casos limite
 
