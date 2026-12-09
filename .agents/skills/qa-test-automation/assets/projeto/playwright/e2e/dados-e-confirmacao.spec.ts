@@ -1,5 +1,6 @@
 import { test, expect } from '../support';
 import * as db from '../support/db';
+import { faker } from '@faker-js/faker';
 import { birthDateForAge, usd } from '../support/helpers';
 import { Customer } from '../support/types';
 
@@ -49,7 +50,7 @@ test.describe('Validação dos campos com valores-limite', () => {
     const validCases: { title: string; data: Partial<Customer> }[] = [
         { title: 'nome com 3 caracteres', data: { name: 'Ana' } },
         { title: 'nome com 120 caracteres', data: { name: 'A'.repeat(120) } },
-        { title: 'passaporte com 5 caracteres', data: { passport: 'QA' + Date.now().toString().slice(-3) } },
+        { title: 'passaporte com 5 caracteres', data: { passport: faker.string.alphanumeric({ length: 5, casing: 'upper' }) } },
         { title: 'passaporte com 30 caracteres', data: { passport: 'QA' + Date.now().toString().padStart(28, '7') } },
     ];
 
@@ -202,7 +203,7 @@ test.describe('Exigir o preenchimento de todos os campos', () => {
     ];
 
     for (const { field, label, message } of cases) {
-        test(`Exigir o preenchimento de todos os campos: ${label} vazio`, async ({ app, createCustomer }) => {
+        test(`${label} vazio`, async ({ app, createCustomer }) => {
             const customer = createCustomer({ [field]: '' });
 
             await test.step('Abrir os dados de um rover disponível', async () => {

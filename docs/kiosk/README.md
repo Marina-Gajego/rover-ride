@@ -28,7 +28,6 @@ Os valores em dinheiro dos exemplos estão escritos como "USD 149,99" só para f
 Variantes descartadas por redundância:
 - Combinações de dois ou mais campos vazios: uma linha por campo já prova a regra.
 - Idade de 17 anos: é a mesma partição inválida de "completo 18 anos amanhã".
-- 59 e 74 segundos sem efeito: o desafio não pede o limite logo abaixo dos tempos.
 - "Rover reservado fica indisponível" em 03: já está provado em 01.
 
 ## Lacunas e pendências
@@ -65,5 +64,36 @@ Nada abaixo foi tratado como regra. Cada item precisa de decisão do Produto ant
 | L26 | Quais erros "impedem a continuidade" e como provocá-los para teste? | RF-45 | 06 |
 | L27 | RF-46 (português e layout vertical) é requisito de interface sem comportamento verificável por cenário. Fica fora da especificação? | RF-46 | 06 |
 | L28 | "A reserva não envolve cobrança pelo totem": além da informação "Pagamento na retirada" no recibo, há algum comportamento a verificar? | Regra 4.1 | 04 |
+
+## Observado no app (a confirmar com o Produto)
+
+Depois da execução com IA e da automação, algumas lacunas ganharam uma resposta **observada no app** ou no `schemas.md`. O comportamento do app não substitui a decisão do Produto: as lacunas continuam abertas, e os cenários "a validar" continuam marcados.
+
+| # | O que foi observado | Fonte |
+|---|---|---|
+| L2 | Um rover é disponível quando não tem reserva confirmada; não há outro estado de indisponibilidade | `schemas.md` 5.3 |
+| L3 | O rover indisponível continua na mesma posição da lista (ordem por diária). O código segue `RVR-` + 3 ou mais dígitos; o catálogo atual não tem diárias empatadas, então o desempate não pôde ser observado | App e `schemas.md` 5.1 |
+| L4 | Valores no formato `USD 50.00` (ponto decimal, duas casas) | App |
+| L5 | Rover inexistente: "Rover não encontrado". Rover indisponível: "<modelo> indisponível". Os dois com "Ver os rovers" e "Voltar ao início". Só se chega a esses estados pelo endereço da página | App |
+| L6 | Pelo endereço da página (`days=4`, `days=0`). O resumo mostra a quantidade inválida ("4 diárias × USD 50.00, TOTAL USD 200.00"; com `days=abc`, "TOTAL USDNaN"), mas a confirmação recusa com "Escolha de 1 a 3 diárias." Ver o achado abaixo | App |
+| L7 | Ao voltar às diárias, a quantidade escolhida é mantida; ao avançar de novo, os dados preenchidos são perdidos | App |
+| L9 | Recusa `a@b`, `a@b.c`, espaço no meio e `@@` com "Informe um e-mail válido". Espaços nas pontas são removidos e maiúsculas viram minúsculas | App e `schemas.md` 4 |
+| L10 | Uma palavra só é aceita ("Ana" confirma) | App |
+| L11 | Sim. Espaços nas pontas são removidos antes de contar ("  Al  " é recusado como 2 caracteres) e não são gravados | App |
+| L12 | 31/02/2000, 99/99/9999 e 1990-04-15: "Informe uma data de nascimento válida". Data futura: "O piloto precisa ter 18 anos ou mais." O recibo mostra a hora em UTC | App |
+| L14 | O campo converte para maiúsculas ao digitar, e o passaporte já reservado é recusado mesmo digitado em minúsculas | App |
+| L15 | Textos: "O piloto precisa ter 18 anos ou mais.", "Este passaporte já possui uma locação.", "Este rover está indisponível." e as mensagens de cada campo. Rover reservado e passaporte com reserva ao mesmo tempo: aparece "Este rover está indisponível.". Menor de idade e passaporte com reserva: aparece a de idade | App |
+| L16 | Durante a confirmação, o botão vira "Reservando…" e fica bloqueado (`aria-disabled`); só uma reserva é gravada | App |
+| L17 | Data e hora `DD/MM/AAAA HH:MM`, em UTC. Código `LR-` + 6 caracteres maiúsculos (ex.: LR-8E249T) | App e `schemas.md` 5.1 |
+| L18 | O recibo e a consulta usam o mesmo rótulo, "Código da reserva", e o mesmo código | App |
+| L19 | "Apresente este código na retirada." | App |
+| L20 | Nenhuma tela do Kiosk cancela reservas. O cancelamento existe só no banco (`status = cancelled`) | App e `schemas.md` 4 |
+| L21 | A consulta apresenta a reserva confirmada do passaporte, porque a reserva cancelada não conta | App |
+| L22 | Espaço no meio do termo: "Nenhuma reserva encontrada". Só espaços: tratado como campo vazio, com "Informe o passaporte ou o código da reserva" | App |
+| L23 | O recibo da consulta também mostra "Voltando ao início em 60 s" e volta ao início. A contagem de 75 s vale na tela de consulta | App |
+| L24 | Digitar, clicar e usar o teclado zeram a contagem. Mover o mouse e rolar a tela não zeram | App |
+| L25 | O "Recomeçar" (do topo e do aviso) leva à tela inicial e descarta os dados. A opção aparece também nas telas da consulta | App |
+
+**Achado (L6):** pelo endereço da página, a tela "Seus dados" aceita uma quantidade de diárias fora de 1 a 3 e mostra um resumo errado (4 diárias e USD 200.00; com texto, "USDNaN"). A reserva não é gravada, porque a confirmação recusa, mas o resumo exibido contradiz a regra 4.2. O cliente não chega a esse estado pelos botões do Kiosk.
 
 Observação sobre o documento: as seções das jornadas no `requirements.md` aparecem numeradas como 3.1 e 3.2, o mesmo número da seção de requisitos funcionais (3.1 Tela inicial, 3.2 Catálogo). Isso não muda nenhuma regra, mas pode causar confusão ao citar as seções.

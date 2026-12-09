@@ -1,6 +1,6 @@
 import { test, expect } from '../support';
 import * as db from '../support/db';
-import { passSeconds, usd } from '../support/helpers';
+import { passSeconds, receiptDateTime, toIsoDate, usd } from '../support/helpers';
 
 test('Deve mostrar o recibo completo da reserva confirmada @N04', async ({ app, createCustomer }) => {
     const customer = createCustomer({ passport: 'qa' + Date.now() });
@@ -24,7 +24,8 @@ test('Deve mostrar o recibo completo da reserva confirmada @N04', async ({ app, 
         return db.selectOrdersByPassport(customer.passport);
     });
 
-    await test.step('Validar os dados da reserva', async () => {
+    await test.step('Validar data e hora, código da reserva e rover', async () => {
+        await expect(app.receiptPage.text(receiptDateTime(order.createdAt))).toBeVisible();
         await expect(app.receiptPage.reservationCode()).toHaveText(order.reservationCode);
         await expect(app.receiptPage.text(rover.model)).toBeVisible();
         await expect(app.receiptPage.text(rover.code)).toBeVisible();
@@ -45,7 +46,10 @@ test('Deve mostrar o recibo completo da reserva confirmada @N04', async ({ app, 
 
     await test.step('Validar que o recibo não mostra e-mail nem data de nascimento', async () => {
         await expect(app.receiptPage.receipt).not.toContainText(customer.email);
+        await expect(app.receiptPage.receipt).not.toContainText(/e-mail/i);
         await expect(app.receiptPage.receipt).not.toContainText(customer.birthDate);
+        await expect(app.receiptPage.receipt).not.toContainText(toIsoDate(customer.birthDate));
+        await expect(app.receiptPage.receipt).not.toContainText(/nascimento/i);
     });
 });
 
