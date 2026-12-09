@@ -14,6 +14,6 @@ export class HomePage {
     }
 
     async open() {
-        await this.page.goto('/');
+        await this.page.goto('/', { waitUntil: 'networkidle' });
     }
 }

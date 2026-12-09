@@ -14,7 +14,7 @@ export class CatalogPage {
     }
 
     async open() {
-        await this.page.goto('/rovers');
+        await this.page.goto('/rovers', { waitUntil: 'networkidle' });
     }
 
     roverItem(model: string) {
